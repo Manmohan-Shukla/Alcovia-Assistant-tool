@@ -1,3 +1,75 @@
+# Build Log — Alcovia Assistant Tools
+
+## Stage 1 — Project Foundation
+
+**Date:** December 18, 2026
+
+### Implementation
+- Initialized a Node.js and TypeScript backend.
+- Configured Express.js with structured API responses.
+- Established a modular, service-oriented project structure.
+- Configured Vitest and Supertest for automated testing.
+- Added GitHub Actions for continuous integration.
+- Added the original synthetic dataset without modification.
+
+### Engineering Decisions
+- Selected JSON-based in-memory storage instead of MongoDB to eliminate unnecessary infrastructure and simplify evaluation.
+- Separated application creation from server startup to improve testability.
+- Enabled strict TypeScript configuration.
+- Selected Zod for request validation and tool schema generation.
+- Selected Luxon for deterministic, timezone-aware scheduling.
+- Excluded frontend development to focus on assignment requirements.
+
+### Next Stage
+Dataset analysis, entity definitions, normalization, repository implementation and deterministic clock configuration.
+
+## Stage 2 — Dataset Analysis and Repository Implementation
+
+**Date:** December 18, 2026
+
+### Implementation
+
+- Defined TypeScript entities matching the supplied dataset.
+- Implemented an indexed, in-memory data repository.
+- Implemented deterministic application time using meta.json.
+- Added ID, name and date normalization utilities.
+- Implemented timezone-aware datetime comparisons and session overlap detection.
+- Implemented JSONL action logging with unique action identifiers.
+- Added defensive copying to prevent accidental state mutations.
+- Implemented dataset restoration and action log clearing.
+
+### Data Findings
+
+- 69 session records contain 68 unique sessions because S057 is duplicated.
+- Progress entry L010 contains an inconsistent lowercase student ID.
+- Several progress dates use DD/MM/YYYY instead of ISO format.
+- Student names contain inconsistent whitespace and capitalization.
+- Session timestamps use multiple timezone offsets.
+- ST015 has no roadmap.
+- ST013 has paused programme status.
+- P004 is linked to multiple students, while ST008 has multiple linked parents.
+- Some session records contain confidential internal notes.
+- Several FAQ entries contain conflicting historical policies.
+
+### Engineering Decisions
+
+- Preserved original JSON files without modification.
+- Normalized inconsistent records during repository initialization.
+- Used Map-based indexing for efficient entity lookup.
+- Preserved original session timestamps while comparing absolute instants.
+- Deduplicated identical records and rejected conflicting duplicates.
+- Used temporary action logs for isolated unit tests.
+- Deferred authorization and business rules to the service layer.
+
+### Testing
+
+Added 36 tests covering normalization, deterministic time, repository behaviour, dataset anomalies and action logging.
+
+### Next Stage
+
+Centralized authorization, request validation, structured errors and privacy-safe response serializers.
+
+
 ## Stage 3 — Authorization, Validation and Privacy
 
 ### Implementation
