@@ -267,3 +267,35 @@ Some defensive error-handling branches remain uncovered. Passing the local test 
 ### Outcome
 
 The application successfully passed local compilation, testing and coverage verification. The project is ready for final documentation and submission preparation.
+
+
+## Final End-to-End Audit
+
+**Date:** 18 December 2026
+
+Implemented a standalone HTTP audit script at `scripts/final-audit.mjs` to validate the running service independently of the existing Vitest integration suite.
+
+### Results
+
+- HTTP audit checks: 31/31 passed.
+- Official sample calls: 8/8 passed.
+- Automated tests: 190/190 passed.
+- Combined test and audit executions: 221 passed.
+- Observed failures: 0.
+
+### Verified Behaviour
+
+- All eight official tool response contracts.
+- Unauthorized access rejection.
+- Caller identity and role validation.
+- Private-field exclusion.
+- Current FAQ policy selection.
+- Successful-action logging.
+- Rejected-action isolation.
+- Session mutation visibility.
+- Tool discovery.
+- Dataset reset and action log cleanup.
+
+### Limitations
+
+Local test success does not guarantee hidden evaluator performance. Coverage does not establish the absence of all security vulnerabilities.

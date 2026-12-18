@@ -11,7 +11,8 @@
     "start:prod": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "audit": "node scripts/final-audit.mjs"
   },
   "keywords": [],
   "author": "",

@@ -60,10 +60,14 @@ curl -X POST http://localhost:3000/tools/list_students \
 
 ## Verification
 
-**190 tests passed across 17 test files.**
+- 190 automated tests passed across 17 test files.
+- 31 additional end-to-end HTTP audit checks passed.
+- All eight official sample calls passed.
+- TypeScript validation and production compilation passed.
 
 | Statements | Branches | Functions | Lines |
 |---:|---:|---:|---:|
 | 94.87% | 85.41% | 97.81% | 94.78% |
 
-TypeScript validation and production compilation passed. See `BUILD_LOG.md` for implementation history and limitations.
+Run `npm test` for automated tests and `npm run audit` against the running local server for end-to-end verification.
+
