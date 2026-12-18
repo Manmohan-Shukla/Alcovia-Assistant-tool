@@ -101,3 +101,36 @@ Added 45 tests covering authorization, role impersonation, argument validation, 
 ### Next Stage
 
 Implement the five read-only tools and integrate them with the centralized security layer.
+
+## Stage 4 — Read-Only Tool Implementation
+
+### Implementation
+
+- Implemented list_students with authorized, case-insensitive name filtering.
+- Implemented get_roadmap with missing-data handling.
+- Implemented list_sessions with deterministic chronological filtering.
+- Implemented get_progress with inclusive date ranges.
+- Implemented search_faqs with keyword matching, synonym normalization and fuzzy search.
+- Implemented latest-policy selection using FAQ update dates.
+- Connected all five read-only tools to the Express API.
+- Implemented centralized tool dispatch through the registry.
+
+### Engineering Decisions
+
+- Authorization is enforced before returning student information.
+- Ambiguous student searches return all authorized matches.
+- Session classification uses absolute timestamps rather than stored status alone.
+- Future cancelled sessions are excluded from upcoming sessions.
+- Missing roadmaps produce explicit not_found errors.
+- FAQ audience restrictions are applied before relevance ranking.
+- Superseded FAQ policies are excluded from search candidates.
+- Unsupported FAQ queries are rejected rather than answered using an arbitrary match.
+- Read-only calls do not create action log entries.
+
+### Testing
+
+Added 48 tests covering supplied sample contracts, HTTP authorization, privacy, session classification, progress filtering and FAQ relevance.
+
+### Next Stage
+
+Implement reschedule_session, escalate_to_coach and log_feedback with business-rule enforcement, concurrency protection and audit logging.

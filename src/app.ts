@@ -1,6 +1,6 @@
 
 import express from "express";
-
+import { toolsRouter } from "./routes/tools.routes.js";
 import {
   DataRepository,
 } from "./repositories/data.repository.js";
@@ -38,7 +38,7 @@ export function createApp(
     );
   });
 
-  // Tool routes will be registered in Stage 4.
+app.use("/tools", toolsRouter);
   // Reset route will be registered in Stage 6.
 
   app.use(notFoundMiddleware);
