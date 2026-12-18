@@ -21,10 +21,20 @@ import {
   isActionTool,
 } from "../tools/registry.js";
 
+import {
+  getToolDefinitions,
+} from "../tools/definitions.js";
+
 import { success } from "../utils/response.js";
 
 export const toolsRouter = Router();
 
+// Tool discovery endpoint.
+toolsRouter.get("/", (_req, res) => {
+  res.status(200).json(getToolDefinitions());
+});
+
+// Tool execution endpoint.
 toolsRouter.post(
   "/:tool_name",
 

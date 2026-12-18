@@ -1,19 +1,18 @@
 
 import express from "express";
-import { toolsRouter } from "./routes/tools.routes.js";
-import {
-  DataRepository,
-} from "./repositories/data.repository.js";
 
-import {
-  ActionRepository,
-} from "./repositories/action.repository.js";
-import { Mutex } from "./utils/mutex.js";
+import { DataRepository } from "./repositories/data.repository.js";
+import { ActionRepository } from "./repositories/action.repository.js";
+
+import { toolsRouter } from "./routes/tools.routes.js";
+import { resetRouter } from "./routes/reset.routes.js";
+
 import {
   notFoundMiddleware,
   errorMiddleware,
 } from "./middleware/error.middleware.js";
 
+import { Mutex } from "./utils/mutex.js";
 import { success } from "./utils/response.js";
 
 export function createApp(
@@ -28,7 +27,8 @@ export function createApp(
 
   app.locals.dataRepository = dataRepository;
   app.locals.actionRepository = actionRepository;
-app.locals.mutationMutex = new Mutex();
+  app.locals.mutationMutex = new Mutex();
+
   app.get("/health", (_req, res) => {
     res.status(200).json(
       success({
@@ -38,8 +38,8 @@ app.locals.mutationMutex = new Mutex();
     );
   });
 
-app.use("/tools", toolsRouter);
-  // Reset route will be registered in Stage 6.
+  app.use("/tools", toolsRouter);
+  app.use("/reset", resetRouter);
 
   app.use(notFoundMiddleware);
   app.use(errorMiddleware);

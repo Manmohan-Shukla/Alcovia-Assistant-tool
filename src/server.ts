@@ -1,18 +1,32 @@
 
 import { createApp } from "./app.js";
 
-const PORT = Number(process.env.PORT ?? 3000);
+import {
+  DataRepository,
+} from "./repositories/data.repository.js";
 
-const app = createApp();
+import {
+  ActionRepository,
+} from "./repositories/action.repository.js";
+
+const PORT = Number(process.env.PORT || 3000);
+
+const repository = new DataRepository();
+const actions = new ActionRepository();
+
+// Start each process with a clean evaluation state.
+actions.clear();
+
+const app = createApp(repository, actions);
 
 const server = app.listen(PORT, () => {
-  console.log(`Alcovia Assistant Tools running on port ${PORT}`);
-  console.log(`Health: http://localhost:${PORT}/health`);
+  console.log(
+    `Alcovia assistant tools running on port ${PORT}`
+  );
 });
 
 function shutdown() {
   server.close(() => {
-    console.log("Server stopped.");
     process.exit(0);
   });
 }

@@ -169,3 +169,50 @@ Added tests for successful actions, unauthorized mutations, invalid scheduling d
 ### Next Stage
 
 Implement GET /tools, model-oriented tool descriptions, JSON argument schemas and POST /reset.
+
+
+## Stage 6 — Tool Discovery, Reset and State Consistency
+
+### Implementation
+
+- Implemented GET /tools for discovering all eight assistant tools.
+- Created model-oriented tool descriptions with usage guidance and ambiguity handling.
+- Generated JSON argument schemas directly from Zod validation schemas.
+- Added argument-level descriptions, required fields and validation constraints.
+- Implemented POST /reset to restore the original dataset and clear action logs.
+- Integrated reset with the shared mutation mutex.
+- Resolved inconsistent session and action-log state across server restarts.
+
+### Engineering Decisions
+
+- Zod schemas serve as the single source of truth for argument validation and tool discovery.
+- Read-only and state-changing operations are explicitly distinguished in tool descriptions.
+- Administrative endpoints are excluded from assistant tool discovery.
+- The application uses ephemeral state to maintain deterministic evaluation behaviour.
+- Server restarts restore the original dataset and clear previous action records.
+- Original JSON files remain immutable.
+- Integration tests use independent repositories and temporary action logs.
+
+### Testing
+
+Added 21 integration tests covering:
+
+- Tool discovery and schema contracts.
+- Required and optional arguments.
+- Administrative endpoint exclusion.
+- Session restoration.
+- Action log cleanup.
+- Repeated resets.
+- Original dataset preservation.
+- Monthly rescheduling allowance restoration.
+
+### Known Limitations
+
+- Application state is not persisted across server restarts.
+- Reset is intended for the assignment evaluator and is not production-authenticated.
+- Filesystem and in-memory mutations are serialized but are not crash-atomic transactions.
+- Custom Zod refinements remain runtime validation constraints.
+
+### Next Stage
+
+Comprehensive testing, privacy auditing, sample-call verification, coverage analysis and final debugging.
