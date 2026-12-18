@@ -134,3 +134,38 @@ Added 48 tests covering supplied sample contracts, HTTP authorization, privacy, 
 ### Next Stage
 
 Implement reschedule_session, escalate_to_coach and log_feedback with business-rule enforcement, concurrency protection and audit logging.
+
+
+
+## Stage 5 — Action Tools and Business Rules
+
+### Implementation
+
+- Implemented reschedule_session, escalate_to_coach and log_feedback.
+- Centralized scheduling policies based on the latest supplied FAQs.
+- Implemented minimum notice and monthly rescheduling limits.
+- Implemented timezone-aware winter break restrictions.
+- Added student and mentor scheduling conflict detection.
+- Added unique task and feedback identifiers.
+- Implemented serialized mutations using a mutex.
+- Connected all eight tools to the centralized tool registry.
+
+### Engineering Decisions
+
+- All action tools enforce resource authorization before execution.
+- Rescheduling limits are counted per student across authorized callers.
+- Only successful rescheduling actions consume the monthly quota.
+- Past, cancelled and completed sessions cannot be rescheduled.
+- Paused students cannot reschedule sessions but can submit feedback or request coach assistance.
+- Scheduling conflict errors do not reveal other students' information.
+- Action logging occurs before committing the validated session mutation.
+- Escalations are assigned using verified coach relationships.
+- No external messages or notifications are sent.
+
+### Testing
+
+Added tests for successful actions, unauthorized mutations, invalid scheduling dates, notice boundaries, monthly limits, booking conflicts, unique identifiers and concurrency protection.
+
+### Next Stage
+
+Implement GET /tools, model-oriented tool descriptions, JSON argument schemas and POST /reset.

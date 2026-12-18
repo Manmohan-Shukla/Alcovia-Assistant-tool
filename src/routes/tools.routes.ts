@@ -4,6 +4,8 @@ import { Router } from "express";
 import type { AuthorizedCaller } from "../types/caller.js";
 import type { ToolName } from "../types/tools.js";
 import type { DataRepository } from "../repositories/data.repository.js";
+import type { ActionRepository } from "../repositories/action.repository.js";
+import type { Mutex } from "../utils/mutex.js";
 
 import {
   validateRequest,
@@ -14,7 +16,11 @@ import {
   authorizeRequest,
 } from "../middleware/auth.middleware.js";
 
-import { executeTool } from "../tools/registry.js";
+import {
+  executeTool,
+  isActionTool,
+} from "../tools/registry.js";
+
 import { success } from "../utils/response.js";
 
 export const toolsRouter = Router();
@@ -32,6 +38,12 @@ toolsRouter.post(
     const repository =
       req.app.locals.dataRepository as DataRepository;
 
+    const actions =
+      req.app.locals.actionRepository as ActionRepository;
+
+    const mutex =
+      req.app.locals.mutationMutex as Mutex;
+
     const caller =
       res.locals.caller as AuthorizedCaller;
 
@@ -40,14 +52,20 @@ toolsRouter.post(
 
     const args = res.locals.toolArgs;
 
-    const data = await executeTool(
-      toolName,
-      {
-        repository,
-        caller,
-      },
-      args
-    );
+    const execute = () =>
+      executeTool(
+        toolName,
+        {
+          repository,
+          actions,
+          caller,
+        },
+        args
+      );
+
+    const data = isActionTool(toolName)
+      ? await mutex.runExclusive(execute)
+      : await execute();
 
     res.status(200).json(success(data));
   }

@@ -8,7 +8,7 @@ import {
 import {
   ActionRepository,
 } from "./repositories/action.repository.js";
-
+import { Mutex } from "./utils/mutex.js";
 import {
   notFoundMiddleware,
   errorMiddleware,
@@ -28,7 +28,7 @@ export function createApp(
 
   app.locals.dataRepository = dataRepository;
   app.locals.actionRepository = actionRepository;
-
+app.locals.mutationMutex = new Mutex();
   app.get("/health", (_req, res) => {
     res.status(200).json(
       success({
